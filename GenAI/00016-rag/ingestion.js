@@ -22,7 +22,7 @@ const textSplitter =  new RecursiveCharacterTextSplitter({
     chunkOverlap: 100,
 });
 
-const chunks = await textSplitter.createDocuments([text]);
+const chunks = await textSplitter.splitText(text); // string[]
 
 
 
@@ -52,7 +52,7 @@ const index = pc.Index({
 await index.documents.upsert({
     documents: vectors.map((vector, index) => {
         return {
-            _idid: `chunk-${index}`,
+            _id: `chunk-${index}`,
             embedding: vector,
             content: chunks[ index]
         }
