@@ -1,8 +1,16 @@
-import express from 'express';
-import notesRoutes from '../routes/notes.routes.js';
+import express from "express";
+import morgan from "morgan";
+import notesRouter from "../routes/notes.routes.js"
+
+
 const app = express();
 
+
 app.use(express.json());
-app.use('/api/notes', notesRoutes);
+app.use(morgan("dev"));
+
+
+app.use("/api/notes", notesRouter)
+
 
 export default app;
